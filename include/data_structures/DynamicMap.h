@@ -1,8 +1,0 @@
-//
-// Created by Bora Yalçın on 12/13/2025.
-//
-
-#ifndef CSE_211_PROJECT_18_DYNAMICMAP_H
-#define CSE_211_PROJECT_18_DYNAMICMAP_H
-
-#endif //CSE_211_PROJECT_18_DYNAMICMAP_H
