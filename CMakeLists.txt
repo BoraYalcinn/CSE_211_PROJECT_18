@@ -42,10 +42,10 @@ FetchContent_Declare(
 )
 
 
-FetchContent_MakeAvaible(json ftxui)
+FetchContent_MakeAvailable(json ftxui)
 
 
-file(GlOB_RECURSE SOURCES
+file(GLOB_RECURSE SOURCES
     ${SRC_DIR}/*.cpp
 )#buraya dönüp dosyaları tek tek en son yazabilirim .cpp olan
 list(FILTER SOURCES EXCLUDE REGEX ".*main\\.cpp$")
