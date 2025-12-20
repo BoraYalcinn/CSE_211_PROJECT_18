@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/cmake_install.cmake",
+		"/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/json-build/cmake_install.cmake",
+		"/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-build/cmake_install.cmake",
+		"/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-build/examples/cmake_install.cmake",
+		"/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-build/doc/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

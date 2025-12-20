@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/json-subbuild/CMakeFiles/json-populate"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/json-subbuild/CMakeFiles/json-populate.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/json-subbuild/CMakeFiles/json-populate-complete.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/json-subbuild/json-populate-prefix/src/json-populate-stamp/json-populate-build.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/json-subbuild/json-populate-prefix/src/json-populate-stamp/json-populate-configure.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/json-subbuild/json-populate-prefix/src/json-populate-stamp/json-populate-download.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/json-subbuild/json-populate-prefix/src/json-populate-stamp/json-populate-install.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/json-subbuild/json-populate-prefix/src/json-populate-stamp/json-populate-mkdir.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/json-subbuild/json-populate-prefix/src/json-populate-stamp/json-populate-patch.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/json-subbuild/json-populate-prefix/src/json-populate-stamp/json-populate-test.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/json-subbuild/json-populate-prefix/src/json-populate-stamp/json-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"json-populate"
+		],
+		"name" : "json-populate"
+	}
+}

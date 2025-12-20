@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-subbuild/CMakeFiles/ftxui-populate"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-subbuild/CMakeFiles/ftxui-populate.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-subbuild/CMakeFiles/ftxui-populate-complete.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-subbuild/ftxui-populate-prefix/src/ftxui-populate-stamp/ftxui-populate-build.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-subbuild/ftxui-populate-prefix/src/ftxui-populate-stamp/ftxui-populate-configure.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-subbuild/ftxui-populate-prefix/src/ftxui-populate-stamp/ftxui-populate-download.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-subbuild/ftxui-populate-prefix/src/ftxui-populate-stamp/ftxui-populate-install.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-subbuild/ftxui-populate-prefix/src/ftxui-populate-stamp/ftxui-populate-mkdir.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-subbuild/ftxui-populate-prefix/src/ftxui-populate-stamp/ftxui-populate-patch.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-subbuild/ftxui-populate-prefix/src/ftxui-populate-stamp/ftxui-populate-test.rule"
+		},
+		{
+			"file" : "/Users/atakanorgun/VSCode Projeleri/211 proje/CSE_211_PROJECT_18/build/_deps/ftxui-subbuild/ftxui-populate-prefix/src/ftxui-populate-stamp/ftxui-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"ftxui-populate"
+		],
+		"name" : "ftxui-populate"
+	}
+}
