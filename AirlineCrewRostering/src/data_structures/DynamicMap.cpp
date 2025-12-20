@@ -2,7 +2,9 @@
 // Created by Bora Yalçın on 12/13/2025.
 //
 
-#include "DynamicMap.h"
+#include "data_structures/DynamicMap.h"
+#include <stdexcept>
+
 // ---------------------------------------------------------
 // Constructors
 // ---------------------------------------------------------
@@ -34,7 +36,7 @@ void DynamicMap<K,V> :: put(const K& key, const V& value) {
         }
     }
     // Key yoksa yeni entry
-    Entry<K,V> newEntry;
+    typename DynamicMap<K,V>::Entry newEntry;
     newEntry.key = key;
     newEntry.value = value;
     entries.add(newEntry);
@@ -62,7 +64,7 @@ bool DynamicMap<K,V> :: remove(const K& key) {
 // ContainsKey
 // ---------------------------------------------------------
 template<typename K,typename V>
-bool DynamicMap<K,V> :: contains(const K& key) const {
+bool DynamicMap<K,V> :: containsKey(const K& key) const {
     for (int i = 0; i < size; i++) {
         if (entries[i].key == key) {
             return true;
@@ -74,24 +76,26 @@ bool DynamicMap<K,V> :: contains(const K& key) const {
 // ---------------------------------------------------------
 // Get functions
 // ---------------------------------------------------------
-template<typename K,typename V>
-V* DynamicMap<K,V> :: get(const K& key) const {
+template<typename K, typename V>
+V& DynamicMap<K,V>::get(const K& key) {
     for (int i = 0; i < size; i++) {
         if (entries[i].key == key) {
-            return &entries[i].value;
+            return entries[i].value;
         }
     }
-    return nullptr;
+    throw std::out_of_range("Key not found");
 }
-template<typename K,typename V>
-const V* DynamicMap<K,V> :: get(const K& key) const {
+
+template<typename K, typename V>
+const V& DynamicMap<K,V>::get(const K& key) const {
     for (int i = 0; i < size; i++) {
         if (entries[i].key == key) {
-            return &entries[i].value;
+            return entries[i].value;
         }
     }
-    return nullptr;
+    throw std::out_of_range("Key not found");
 }
+
 
 // ---------------------------------------------------------
 // isEmpty
