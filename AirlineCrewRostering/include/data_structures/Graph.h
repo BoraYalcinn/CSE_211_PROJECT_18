@@ -6,6 +6,8 @@
 #define MAX_QUAL 3
 
 
+//check if you want to make pointers or not.
+
 struct Port;//define at first  so we can use it in crew and flight
 
 struct Crew {
@@ -36,9 +38,15 @@ struct Flight {
 
 struct Port
 {
-    LinkedList<Crew> Crew_list; //c1 a -> b -> c ,c2
-    LinkedList<Flight> Flight_list;//addd list . 1 pilot 
+    LinkedList<Crew*> Crew_list; //c1 a -> b -> c ,c2
+    LinkedList<Flight*> Flight_list;//addd list . 1 pilot 
     std::string name;
+    void addCrew(Crew* add) {
+        Crew_list.pushBack(add);
+    }
+    void addFlight(Flight* add) {
+        Flight_list.pushBack(add);
+    }
     //Constructor
 };
 
@@ -47,7 +55,7 @@ class Graph {
 private:
 
 
-    //bool initPort(nlohmann::json);
+    bool initPort(nlohmann::json);
     bool initCrew(nlohmann::json);
     bool initFlight(nlohmann::json);
 
@@ -58,7 +66,7 @@ public:
     // Destructor todo at the end
     Graph(std::string);
     // ~Graph();
-     //void addPort();
+    void addPort(std::string);
     void addCrew(nlohmann::json);
     void addFlight(nlohmann::json);
     void printCrew(LinkedList<Crew*>);

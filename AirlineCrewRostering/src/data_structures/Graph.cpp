@@ -6,10 +6,10 @@ Graph::Graph(std::string path) {
     std::ifstream file(path);
     json parsed;
     parsed = json::parse(file);
-    //bool e1=initPort(parsed);
+    bool e1 = initPort(parsed);
     bool e2 = initCrew(parsed);
     bool e3 = initFlight(parsed);
-    //if(!e1)std::cout<<"Couldnt initialize ports";
+    if (e1)std::cout << "initialized ports" << std::endl;
     if (e2)std::cout << "initialized crew" << std::endl;
     if (e3)std::cout << "initialized Flights" << std::endl;
 }
@@ -18,9 +18,12 @@ Graph::Graph(std::string path) {
 {
 }*/
 
-/*void Graph::addPort()
+void Graph::addPort(std::string name)//todo
 {
-}*/
+    Port* a = new Port();
+    a->name = name;
+    this->ports.pushBack(a);
+}
 
 void Graph::addCrew(nlohmann::json CREW)
 {
@@ -55,27 +58,50 @@ void Graph::printCrew(LinkedList<Crew*> list)
     }
 }
 
-/*bool Graph::initPort(json parsed)
+bool Graph::initPort(json parsed)
 {
-
-
+    /*
+    TODO MAYBE
+    */
+    addPort("LAX");
+    addPort("MLX");
+    addPort("SAW");
+    if (!this->ports.isEmpty())return true;
     return false;
-}*/
+}
 
-bool Graph::initCrew(json parsed)
+bool Graph::initCrew(json parsed)//done??
 {
     for (const auto& crew : parsed["crew"]) {
         addCrew(crew);
+    }
+    for (int i = 0; i < this->crew.getLength(); i++) {
+        for (int j = 0; j < this->ports.getLength(); j++) {
+            if (this->ports.retrieve(j)->name == this->crew.retrieve(i)->S_Pos) {
+                this->ports.retrieve(j)->addCrew(this->crew.retrieve(i));
+                break;
+            }
+        }
+
+
     }
     if (!this->crew.isEmpty())return true;
     return false;
 
 }
 
-bool Graph::initFlight(json parsed)
+bool Graph::initFlight(json parsed)//done??
 {
     for (const auto& flight : parsed["flights"]) {
         addFlight(flight);
+    }
+    for (int i = 0; i < this->flights.getLength(); i++) {
+        for (int j = 0; j < this->ports.getLength(); j++) {
+            if (this->ports.retrieve(j)->name == this->flights.retrieve(i)->P_From) {
+                this->ports.retrieve(j)->addFlight(this->flights.retrieve(i));
+                break;
+            }
+        }
     }
     if (!this->flights.isEmpty())return true;
     return false;
