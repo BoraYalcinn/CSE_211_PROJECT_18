@@ -1,33 +1,83 @@
-#include<Graph.h>
-Graph::~Graph() {
-    // clean up dynamically allocated ports
-    for (Port* p : ports) {
-        delete p;
-    }
-    // clean up dynamically allocated flights
-    for (Flight* f : flights) {
-        delete f;
+
+#include "Graph.h"
+//Make this after finalizing design
+using json = nlohmann::json;
+Graph::Graph(std::string path) {
+    std::ifstream file(path);
+    json parsed;
+    parsed = json::parse(file);
+    //bool e1=initPort(parsed);
+    bool e2 = initCrew(parsed);
+    bool e3 = initFlight(parsed);
+    //if(!e1)std::cout<<"Couldnt initialize ports";
+    if (e2)std::cout << "initialized crew" << std::endl;
+    if (e3)std::cout << "initialized Flights" << std::endl;
+}
+
+/*Graph::~Graph()
+{
+}*/
+
+/*void Graph::addPort()
+{
+}*/
+
+void Graph::addCrew(nlohmann::json CREW)
+{
+    Crew* toBeAdded = new Crew();
+    toBeAdded->id = CREW["id"];
+    toBeAdded->C_Pos = CREW["base"];
+    toBeAdded->S_Pos = CREW["base"];
+    toBeAdded->Role = CREW["role"];
+    toBeAdded->Seniority = CREW["seniority"];
+    /*for(int i=0;i<3;i++){
+        toBeAdded->Qual[i]=CREW["qualifications"][i];//not sure
+    }*/
+    this->crew.pushBack(toBeAdded);
+}
+
+void Graph::addFlight(nlohmann::json flight)
+{
+    Flight* toBeAdded = new Flight();
+    toBeAdded->id = flight["id"];
+    toBeAdded->P_From = flight["from"];
+    toBeAdded->P_To = flight["to"];
+    toBeAdded->T_From = flight["depart"];
+    toBeAdded->T_To = flight["arrive"];
+    toBeAdded->Qual = flight["aircraft"];
+    this->flights.pushBack(toBeAdded);
+}
+
+void Graph::printCrew(LinkedList<Crew*> list)
+{
+    for (int i = 0; i < list.getLength(); i++) {
+        std::cout << list.retrieve(i)->id << std::endl;
     }
 }
 
-Port* Graph::createPort(std::string name) {
-    Port* newPort = new Port(name);
-    ports.push_back(newPort);
-    return newPort;
-}
+/*bool Graph::initPort(json parsed)
+{
 
-void Graph::createFlight(Port* from, Port* to, std::string timeFrom, std::string timeTo, std::string requiredQual) {
-    if (!from || !to) return; // Safety check
 
-    Flight* newFlight = new Flight(from, to, timeFrom, timeTo, requiredQual);
-    flights.push_back(newFlight);
-}
+    return false;
+}*/
 
-Port* Graph::getPort(std::string name) {
-    for (Port* p : ports) {
-        if (p->Name == name) {
-            return p;
-        }
+bool Graph::initCrew(json parsed)
+{
+    for (const auto& crew : parsed["crew"]) {
+        addCrew(crew);
     }
-    return nullptr;
+    if (!this->crew.isEmpty())return true;
+    return false;
+
+}
+
+bool Graph::initFlight(json parsed)
+{
+    for (const auto& flight : parsed["flights"]) {
+        addFlight(flight);
+    }
+    if (!this->flights.isEmpty())return true;
+    return false;
+
 }
