@@ -20,8 +20,8 @@ Graph::Graph(std::string path) {
 
 void Graph::addPort(std::string name)//todo
 {
-    Port* a = new Port();
-    a->name = name;
+    Port* a = new Port(name);
+
     this->ports.pushBack(a);
 }
 
@@ -42,6 +42,8 @@ void Graph::addCrew(nlohmann::json CREW)
 void Graph::addFlight(nlohmann::json flight)
 {
     Flight* toBeAdded = new Flight();
+    Port* from = new Port(flight["from"]);
+    Port* to = new Port(flight["to"]);
     toBeAdded->id = flight["id"];
     toBeAdded->P_From = flight["from"];
     toBeAdded->P_To = flight["to"];
@@ -58,14 +60,50 @@ void Graph::printCrew(LinkedList<Crew*> list)
     }
 }
 
+bool Graph::cycle(Crew* crew, int count)//write 0 in count when you want to call.
+{
+    /*looks into the current port, selects first suitable flight(for now assume all suitable),adds flight id  to crew.cycle
+     does it repeteadly until finds cyle or time runs out(time inf for now).*/
+    int index = -1;
+    if (crew->S_Pos == crew->C_Pos)count++;
+    if (count > 1) return true;
+    //std::cout<<"e1 count is "<<count<<std::endl;
+    for (int i = 0; i < this->ports.getLength(); i++) {
+        if (this->ports.retrieve(i)->name == crew->C_Pos) {
+            index = i;
+            break;
+        }
+    }
+    //std::cout<<"e2 count is "<<count<<std::endl;
+    if (index == -1) {
+        return false;
+    }
+    for (int j = 0; j < this->ports.retrieve(index)->Flight_list.getLength(); j++) {//fix
+        if (1)//this->ports.retrieve(index)->Flight_list.retrieve(i) is suitable
+        {
+            //std::cout<<"e3";
+            crew->cycle.pushBack(this->ports.retrieve(index)->Flight_list.retrieve(j)->id);
+            crew->C_Pos = this->ports.retrieve(index)->Flight_list.retrieve(j)->P_To;
+            //std::cout<<"e4 ";
+            if (cycle(crew, count) == true) {
+                return true;
+            }
+            break;
+        }
+
+    }
+
+    return false;
+}
+
 bool Graph::initPort(json parsed)
 {
     /*
     TODO MAYBE
     */
+    addPort("JFK");
     addPort("LAX");
-    addPort("MLX");
-    addPort("SAW");
+    addPort("SFO");
     if (!this->ports.isEmpty())return true;
     return false;
 }
