@@ -1,0 +1,72 @@
+{
+  
+  "regulations": {
+    "max_duty_hours": 14,
+    "min_rest_hours": 10,
+    "max_flight_hours_monthly": 100
+  },
+  "flights": [
+    {
+      "id": "FL100",
+      "aircraft": "B737",
+      "from": "IST",
+      "to": "LHR",
+      "depart": { "day": 1, "time": "08:00" },
+      "arrive": { "day": 1, "time": "12:00" }
+    },
+    {
+      "id": "FL101",
+      "aircraft": "B737",
+      "from": "LHR",
+      "to": "IST",
+      "depart": { "day": 2, "time": "09:00" },
+      "arrive": { "day": 2, "time": "15:00" }
+    },
+    {
+      "id": "FL102",
+      "aircraft": "A320",
+      "from": "IST",
+      "to": "CDG",
+      "depart": { "day": 1, "time": "14:00" },
+      "arrive": { "day": 1, "time": "17:30" }
+    },
+    {
+      "id": "FL103",
+      "aircraft": "A320",
+      "from": "CDG",
+      "to": "IST",
+      "depart": { "day": 1, "time": "19:00" },
+      "arrive": { "day": 1, "time": "23:30" }
+    }
+  ],
+  "crew": [
+    {
+      "id": "P001",
+      "role": "pilot",
+      "base": "IST",
+      "qualifications": ["B737", "A320"],
+      "seniority": 3
+    },
+    {
+      "id": "P002",
+      "role": "pilot",
+      "base": "LHR",
+      "qualifications": ["B737"],
+      "seniority": 2
+    },
+    {
+      "id": "A001",
+      "role": "attendant",
+      "base": "IST",
+      "qualifications": ["B737", "A320"],
+      "seniority": 3
+    },
+    {
+      "id": "A002",
+      "role": "attendant",
+      "base": "IST",
+      "qualifications": ["A320"],
+      "seniority": 1
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "regulations": { 
+        "max_duty_hours": 14, 
+        "min_rest_hours": 10, 
+        "max_flight_hours_monthly": 100 
+    },
+  "flights": [
+    {
+        "id": "FL01",
+        "aircraft": "A320",
+        "from": "IST",
+        "to": "JFK",
+        "depart": { "day": 1, "time": "08:00" },
+        "arrive": { "day": 1, "time": "18:00" }
+    },
+    {
+        "id": "FL02",
+        "aircraft": "A320",
+        "from": "IST",
+        "to": "BER",
+        "depart": { "day": 1, "time": "09:00" },
+        "arrive": { "day": 1, "time": "12:00" }
+    }
+  ],
+  "crew": [
+    {
+        "id": "C1",
+        "role": "pilot",
+        "base": "IST",
+        "qualifications": ["A320"],
+        "seniority": 3
+    },
+    {
+        "id": "C2",
+        "role":"attendant",
+        "base":"IST",
+        "qualifications": ["A320"],
+        "seniority": 1
+    }
+
+  ]
+}
