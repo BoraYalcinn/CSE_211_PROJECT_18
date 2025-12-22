@@ -7,16 +7,14 @@ int main() {
     //Ýnitialize the graph with the given input.
     Graph airlineGraph("test.json");//("Path/to/file") init graph init port init crew init flight
     //  While (window.isOpen && date!=endOfTheMonth)
-    airlineGraph.printCrew(airlineGraph.crew);
-    std::cout << airlineGraph.ports.retrieve(0)->Crew_list.retrieve(0)->id << std::endl;
-    std::cout << airlineGraph.ports.retrieve(0)->Flight_list.retrieve(0)->id << std::endl;
+    //airlineGraph.printCrew(airlineGraph.crew);
     if (airlineGraph.cycle(airlineGraph.crew.retrieve(0), 0)) {
         std::cout << "found cycle" << std::endl;
     }
     else std::cout << "failed to find cycle" << std::endl;
 
-    for (int i = 0; i < airlineGraph.crew.retrieve(0)->cycle.getLength(); i++) {
-        std::cout << airlineGraph.crew.retrieve(0)->cycle.retrieve(i) << std::endl;
+    for (int i = 0; i < airlineGraph.crew.retrieve(0)->Path.getLength(); i++) {
+        std::cout << airlineGraph.crew.retrieve(0)->Path.retrieve(i) << std::endl;
     }
     // make path    will take the graph as parameter . find paths starting at the seniors. considers the path points and gives the best one.
     //series of rules while making the flight path ::it  pair shouldnt be less then 1 day and more than 4, should be keeping the time , it should check if flight can be assigned.

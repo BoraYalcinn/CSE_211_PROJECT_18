@@ -21,7 +21,7 @@ struct Crew {
     int M_Hour = 0;
     short D_Hour = 0;
     std::string C_Pos;
-    LinkedList<std::string> cycle;
+    LinkedList<std::string> Path;
     // Constructor
 };
 
@@ -62,6 +62,7 @@ private:
     bool initPort(nlohmann::json);
     bool initCrew(nlohmann::json);
     bool initFlight(nlohmann::json);
+    int rankPath(LinkedList<std::string>);
 
 public:
     bool cycle(Crew*, int);//will make private when whole make path completes
