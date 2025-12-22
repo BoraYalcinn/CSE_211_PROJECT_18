@@ -11,6 +11,7 @@ def generate_time(day, hour, minute):
 
 def create_flight(number):
     dep_airport = random.choice(AIRPORTS)
+    possible_arr = []
     for a in AIRPORTS:
         if a != dep_airport:
             possible_arr.append(a)
@@ -27,7 +28,7 @@ def create_flight(number):
         arr_day += 1
 
     return {
-        "id": f"FL{i:03d}",
+        "id": f"FL{number:03d}",
         "aircraft": random.choice(AIRCRAFT),
         "from": dep_airport,
         "to": arr_airport,
@@ -37,7 +38,7 @@ def create_flight(number):
 
 def create_crew(number):
     return {
-        "id": f"C{i:03d}",
+        "id": f"C{number:03d}",
         "role": random.choice(ROLES),
         "base": random.choice(AIRPORTS),
         "qualifications": random.sample(AIRCRAFT, k=random.randint(1, 3)),
