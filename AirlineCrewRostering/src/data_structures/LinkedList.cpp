@@ -3,6 +3,8 @@
 //
 #include "data_structures/LinkedList.h"
 
+#include <bits/ios_base.h>
+
 // ---------------------------------------------------------
 // Constructor
 // ---------------------------------------------------------
@@ -104,20 +106,22 @@ bool LinkedList<T>::insert(int index,const T& data) {
 // ---------------------------------------------------------
 template <typename T>
 bool LinkedList<T>::remove(int index) {
-    if (index < 0 || index >= size) {
+    if (index < 0 || index >= size)
         return false;
-    }
-    --size;
-    Node* cur = find(index);
-    if (index == 1) {
+
+    Node* cur;
+
+    if (index == 0) {
         cur = head;
-        cur -> next = head -> next;
-    }else {
+        head = head->next;
+    } else {
         Node* prev = find(index - 1);
-        prev -> next = cur -> next;
+        if (!prev) return false;
+        cur = prev->next;
+        prev->next = cur->next;
     }
-    cur -> next = nullptr;
     delete cur;
+    --size;
     return true;
 }
 
