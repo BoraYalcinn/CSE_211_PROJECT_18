@@ -1,6 +1,6 @@
 
 #include "Graph.h"
-//Make this after finalizing design
+
 using json = nlohmann::json;
 Graph::Graph(std::string path) {
     std::ifstream file(path);
@@ -59,15 +59,30 @@ void Graph::printCrew(LinkedList<Crew*> list)
         std::cout << list.retrieve(i)->id << std::endl;
     }
 }
-//TODO : Flight is ok??. Lmitations. grade paths and chose best.
-bool Graph::cycle(Crew* crew, int count)//write 0 in count when you want to call.
+
+// TODO : Flight is ok??. Lmitations. grade paths and chose best.
+void Graph::cycle(Crew* crew, int count, int& maxScore, LinkedList<std::string>& bestPath)//write 0 in count when you want to call. TODO:wrapper func at the end.
 {
     /*looks into the current port, selects first suitable flight(for now assume all suitable),adds flight id  to crew.cycle
      does it repeteadly until finds cyle or time runs out(time inf for now).*/
     int index = -1;
     if (crew->S_Pos == crew->C_Pos)count++;
     if (count > 1) {
-        return true;//go back
+        if (rankPath(crew->Path) > maxScore) {
+            maxScore = rankPath(crew->Path);
+        }
+        // 1. Clear the old "bestPath" completely
+        while (bestPath.getLength() > 0) {
+            bestPath.remove(0);
+        }
+
+        // 2. Copy every element from crew->Path to bestPath
+        for (int k = 0; k < crew->Path.getLength(); k++) {
+            bestPath.pushBack(crew->Path.retrieve(k));
+        }
+        std::cout << "Max score is: " << maxScore << std::endl;//first end point
+        for (int i = 0; i < bestPath.getLength(); i++)std::cout << bestPath.retrieve(i) << std::endl;
+        return;//Cycle found  we return to previous function call. TODO make the last flight added to visit
     }
     //std::cout<<"e1 count is "<<count<<std::endl;
     for (int i = 0; i < this->ports.getLength(); i++) {
@@ -78,26 +93,37 @@ bool Graph::cycle(Crew* crew, int count)//write 0 in count when you want to call
     }
     //std::cout<<"e2 count is "<<count<<std::endl;
     if (index == -1) {
-        return false;
+        return; //Dead end.
     }
-    for (int j = 0; j < this->ports.retrieve(index)->Flight_list.getLength(); j++) {
-        if (this->ports.retrieve(index)->Flight_list.retrieve(j)->hostes == 0)//this->ports.retrieve(index)->Flight_list.retrieve(i) is suitable
+    Port* currentPort = this->ports.retrieve(index);
+    for (int j = 0; j < currentPort->Flight_list.getLength(); j++) {
+        Flight* currentFlight = currentPort->Flight_list.retrieve(j);
+        if (currentFlight->hostes == 0)//this->ports.retrieve(index)->Flight_list.retrieve(i) is suitable
         {
             // std::cout<<"e3";
-            crew->Path.pushBack(this->ports.retrieve(index)->Flight_list.retrieve(j)->id);
-            crew->C_Pos = this->ports.retrieve(index)->Flight_list.retrieve(j)->P_To;
-            this->ports.retrieve(index)->Flight_list.retrieve(j)->hostes++;
+            crew->Path.pushBack(currentFlight->P_To);
+            std::string previousPos = crew->C_Pos;
+            crew->C_Pos = currentFlight->P_To;
+            currentFlight->hostes++;
             // std::cout<<"e4 ";
-            if (cycle(crew, count) == true) return true;
+            cycle(crew, count, maxScore, bestPath);
+
+            //second dead end?
+
+            currentFlight->hostes--;
+
+            crew->C_Pos = previousPos;                  //Backtrack.
+
+            if (crew->Path.getLength() > 0) {
+                crew->Path.remove(crew->Path.getLength() - 1);
+            }
 
 
-            this->ports.retrieve(index)->Flight_list.retrieve(j)->hostes--;
-            crew->C_Pos = this->ports.retrieve(index)->name;                  //Backtrack.
-            crew->Path.remove(crew->Path.getLength() - 1);//where is pop back ????
+
         }
 
     }
-    return false;
+
 }
 
 bool Graph::initPort(json parsed)
@@ -112,7 +138,7 @@ bool Graph::initPort(json parsed)
     return false;
 }
 
-bool Graph::initCrew(json parsed)//done??
+bool Graph::initCrew(json parsed)
 {
     for (const auto& crew : parsed["crew"]) {
         addCrew(crew);
@@ -121,8 +147,10 @@ bool Graph::initCrew(json parsed)//done??
         for (int j = 0; j < this->ports.getLength(); j++) {
             if (this->ports.retrieve(j)->name == this->crew.retrieve(i)->S_Pos) {
                 this->ports.retrieve(j)->addCrew(this->crew.retrieve(i));
+                this->crew.retrieve(i)->Path.pushBack(this->ports.retrieve(j)->name);
                 break;
             }
+
         }
 
 
@@ -132,7 +160,7 @@ bool Graph::initCrew(json parsed)//done??
 
 }
 
-bool Graph::initFlight(json parsed)//done??
+bool Graph::initFlight(json parsed)
 {
     for (const auto& flight : parsed["flights"]) {
         addFlight(flight);
@@ -156,5 +184,14 @@ int Graph::rankPath(LinkedList<std::string> path)//TODO: its gonna take the path
     if (path.retrieve(0) == path.retrieve(path.getLength() - 1))point += 1000;//eðer cyclesa kesinlikle tercih edilecek.
     point += 300 / path.getLength();//longer the path less desireable it is .
     //Çalýþma saatinin dinleme saatine oranýnýn fazla olmasý istenir.
+    if (path.getLength() == 1)point -= 10000;//if it is just the starting point its not a path lil bro
     return point;
+}
+
+void Graph::wrapperPath(Crew* crew)
+{
+    int maxScore = -1;
+    int count = 0;
+    LinkedList<std::string> bestPath;
+    cycle(crew, count, maxScore, bestPath);
 }

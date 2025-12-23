@@ -6,10 +6,10 @@
 #define MAX_QUAL 3
 
 
-//check if you want to make pointers or not.
+
 
 struct Port;//define at first  so we can use it in crew and flight
-
+struct Flight;
 struct Crew {
     // Data to be kept
     std::string id;
@@ -22,6 +22,7 @@ struct Crew {
     short D_Hour = 0;
     std::string C_Pos;
     LinkedList<std::string> Path;
+    LinkedList<Flight*> visited;
     // Constructor
 };
 
@@ -65,7 +66,7 @@ private:
     int rankPath(LinkedList<std::string>);
 
 public:
-    bool cycle(Crew*, int);//will make private when whole make path completes
+    void cycle(Crew*, int, int&, LinkedList<std::string>&);//will make private when whole make path completes
     LinkedList<Port*> ports;//pre-define for now .
     LinkedList<Flight*> flights;
     LinkedList<Crew*> crew;
@@ -76,7 +77,7 @@ public:
     void addCrew(nlohmann::json);
     void addFlight(nlohmann::json);
     void printCrew(LinkedList<Crew*>);
-
+    void wrapperPath(Crew*);
 
 
 };

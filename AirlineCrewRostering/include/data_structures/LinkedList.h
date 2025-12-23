@@ -129,21 +129,23 @@ bool LinkedList<T>::insert(int index, const T& data) {
 // ---------------------------------------------------------
 template <typename T>
 bool LinkedList<T>::remove(int index) {
-    if (index < 0 || index >= size) {
+    if (index < 0 || index >= size)
         return false;
-    }
-    --size;
-    Node* cur = find(index);
-    if (index == 1) {
+
+    Node* cur;
+
+    if (index == 0) {
         cur = head;
-        cur->next = head->next;
+        head = head->next;
     }
     else {
         Node* prev = find(index - 1);
+        if (!prev) return false;
+        cur = prev->next;
         prev->next = cur->next;
     }
-    cur->next = nullptr;
     delete cur;
+    --size;
     return true;
 }
 
