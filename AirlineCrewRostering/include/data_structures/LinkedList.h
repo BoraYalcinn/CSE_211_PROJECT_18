@@ -14,7 +14,7 @@ public:
     LinkedList();
     LinkedList(const LinkedList& other); // Deep Copy
     ~LinkedList();
-
+    LinkedList<T>& operator=(const LinkedList<T>& other);
     void pushFront(const T& data);
     void pushBack(const T& data);
     bool insert(int index, const T& data);
@@ -23,6 +23,7 @@ public:
     int getLength() const;
     bool isEmpty() const;
     Node* find(int index) const;
+    void copy(LinkedList<T>& copy);
 };
 
 
@@ -148,7 +149,6 @@ bool LinkedList<T>::remove(int index) {
     --size;
     return true;
 }
-
 // ---------------------------------------------------------
 // retrieve
 // ---------------------------------------------------------
@@ -192,3 +192,17 @@ typename LinkedList<T>::Node* LinkedList<T>::find(int index) const {
 
 
 
+
+template <typename T>
+void LinkedList<T>::copy(LinkedList<T>& fake) {
+    while (fake.getLength() > 0) {
+        fake.remove(0);
+    }
+
+    for (int k = 0; k < this->getLength(); k++) {
+        fake.pushBack(this->retrieve(k));
+    }
+
+
+
+}

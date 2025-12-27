@@ -1,4 +1,4 @@
-
+//written by yours trully Serhat yunusemre Kalpaklý
 #include "Graph.h"
 
 using json = nlohmann::json;
@@ -70,18 +70,11 @@ void Graph::cycle(Crew* crew, int count, int& maxScore, LinkedList<std::string>&
     if (count > 1) {
         if (rankPath(crew->Path) > maxScore) {
             maxScore = rankPath(crew->Path);
-        }
-        // 1. Clear the old "bestPath" completely
-        while (bestPath.getLength() > 0) {
-            bestPath.remove(0);
+            crew->Path.copy(bestPath);
         }
 
-        // 2. Copy every element from crew->Path to bestPath
-        for (int k = 0; k < crew->Path.getLength(); k++) {
-            bestPath.pushBack(crew->Path.retrieve(k));
-        }
-        std::cout << "Max score is: " << maxScore << std::endl;//first end point
-        for (int i = 0; i < bestPath.getLength(); i++)std::cout << bestPath.retrieve(i) << std::endl;
+        //first end point
+
         return;//Cycle found  we return to previous function call. TODO make the last flight added to visit
     }
     //std::cout<<"e1 count is "<<count<<std::endl;
@@ -98,7 +91,7 @@ void Graph::cycle(Crew* crew, int count, int& maxScore, LinkedList<std::string>&
     Port* currentPort = this->ports.retrieve(index);
     for (int j = 0; j < currentPort->Flight_list.getLength(); j++) {
         Flight* currentFlight = currentPort->Flight_list.retrieve(j);
-        if (currentFlight->hostes == 0)//this->ports.retrieve(index)->Flight_list.retrieve(i) is suitable
+        if (currentFlight->hostes == 0)//List of problems AND CHECK THÝS HOSTES STUATÝON VÝSÝTLÝST
         {
             // std::cout<<"e3";
             crew->Path.pushBack(currentFlight->P_To);
@@ -108,7 +101,6 @@ void Graph::cycle(Crew* crew, int count, int& maxScore, LinkedList<std::string>&
             // std::cout<<"e4 ";
             cycle(crew, count, maxScore, bestPath);
 
-            //second dead end?
 
             currentFlight->hostes--;
 
@@ -181,17 +173,23 @@ bool Graph::initFlight(json parsed)
 int Graph::rankPath(LinkedList<std::string> path)//TODO: its gonna take the path give it a point from its conttents
 {
     int point = 0;
-    if (path.retrieve(0) == path.retrieve(path.getLength() - 1))point += 1000;//eðer cyclesa kesinlikle tercih edilecek.
+
     point += 300 / path.getLength();//longer the path less desireable it is .
     //Çalýþma saatinin dinleme saatine oranýnýn fazla olmasý istenir.
-    if (path.getLength() == 1)point -= 10000;//if it is just the starting point its not a path lil bro
+
     return point;
 }
 
-void Graph::wrapperPath(Crew* crew)
+void Graph::wrapperPath(Crew* crew)//Bunu bütün crewlar için çalýþtýracam ztn burada çok biþey yok gibi sadece müsait olup olmama durumu(zaman) önemli gibi.
 {
     int maxScore = -1;
     int count = 0;
     LinkedList<std::string> bestPath;
     cycle(crew, count, maxScore, bestPath);
+    bestPath.copy(crew->Path);
+    for (int i = 0; i < crew->Path.getLength(); i++) {
+        std::cout << crew->Path.retrieve(i) << "->";
+    }
+    std::cout << "best score for " << crew->id << " is : " << maxScore;
+
 }

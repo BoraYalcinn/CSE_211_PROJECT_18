@@ -1,3 +1,4 @@
+//By Serhat Yunusemre Kalpaklý
 #include"LinkedList.h"
 #include<iostream>
 #include<string>
