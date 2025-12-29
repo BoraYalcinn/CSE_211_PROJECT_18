@@ -6,14 +6,19 @@ int main() {
     char exit = 'r';
     while (exit == 'r' || exit == 'R') {
         std::cout << "Welcome to the airport crew managment app please enter the path of your file: " << std::endl;
+
         //Ýnput al json input
         std::cin >> path;
+
         //Ýnitialize the graph with the given input.
-        Graph airlineGraph(path);//("Path/to/file") init graph init port init crew init flight
-        //  While (date!=endOfTheMonth)
+        Graph airlineGraph(path);//("Path/to/file")
+
+        //  While (date!=endOfTheMonth) call it in the function
 
 
         airlineGraph.wrapperPath(airlineGraph.crew.retrieve(0));
+
+
         // make path    will take the graph as parameter . find paths starting at the seniors. considers the path points and gives the best one.
         //series of rules while making the flight path ::it  pair shouldnt be less then 1 day and more than 4, should be keeping the time , it should check if flight can be assigned.
         //it should check if we can make a cycle and if we cant dont mark it if we need it use it for deadheading.

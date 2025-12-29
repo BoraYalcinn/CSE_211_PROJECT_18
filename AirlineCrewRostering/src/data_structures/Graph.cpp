@@ -9,9 +9,11 @@ Graph::Graph(std::string path) {
     bool e1 = initPort(parsed);
     bool e2 = initCrew(parsed);
     bool e3 = initFlight(parsed);
+    bool e4 = initRegulations(parsed);
     if (e1)std::cout << "initialized ports" << std::endl;
     if (e2)std::cout << "initialized crew" << std::endl;
     if (e3)std::cout << "initialized Flights" << std::endl;
+    if (e4)std::cout << "initialized Regulations" << std::endl;
 }
 
 /*Graph::~Graph()
@@ -33,9 +35,9 @@ void Graph::addCrew(nlohmann::json CREW)
     toBeAdded->S_Pos = CREW["base"];
     toBeAdded->Role = CREW["role"];
     toBeAdded->Seniority = CREW["seniority"];
-    /*for(int i=0;i<3;i++){
-        toBeAdded->Qual[i]=CREW["qualifications"][i];//not sure
-    }*/
+    for (int i = 0; i < CREW["qualifications"].size(); i++) {
+        toBeAdded->Qual.pushBack(CREW["qualifications"][i]);//not sure
+    }
     this->crew.pushBack(toBeAdded);
 }
 
@@ -44,11 +46,15 @@ void Graph::addFlight(nlohmann::json flight)
     Flight* toBeAdded = new Flight();
     Port* from = new Port(flight["from"]);
     Port* to = new Port(flight["to"]);
+    std::string time_str1 = flight["depart"]["time"].get<std::string>();
+    std::string time_str2 = flight["arrive"]["time"].get<std::string>();
     toBeAdded->id = flight["id"];
     toBeAdded->P_From = flight["from"];
     toBeAdded->P_To = flight["to"];
-    toBeAdded->T_From = flight["depart"];
-    toBeAdded->T_To = flight["arrive"];
+    toBeAdded->T_From = 60 * std::stoi(time_str1.substr(0, 2)) + std::stoi(time_str1.substr(3, 2));
+    toBeAdded->T_To = 60 * std::stoi(time_str2.substr(0, 2)) + std::stoi(time_str2.substr(3, 2));
+    toBeAdded->TD_From = flight["depart"]["day"];
+    toBeAdded->TD_To = flight["arrive"]["day"];
     toBeAdded->Qual = flight["aircraft"];
     this->flights.pushBack(toBeAdded);
 }
@@ -60,8 +66,8 @@ void Graph::printCrew(LinkedList<Crew*> list)
     }
 }
 
-// TODO : Flight is ok??. Lmitations. grade paths and chose best.
-void Graph::cycle(Crew* crew, int count, int& maxScore, LinkedList<std::string>& bestPath)//write 0 in count when you want to call. TODO:wrapper func at the end.
+// TODO :  Lmitations. 
+void Graph::cycle(Crew* crew, int count, int& maxScore, LinkedList<std::string>& bestPath, LinkedList<Flight*>& bestFlight)
 {
     /*looks into the current port, selects first suitable flight(for now assume all suitable),adds flight id  to crew.cycle
      does it repeteadly until finds cyle or time runs out(time inf for now).*/
@@ -71,6 +77,7 @@ void Graph::cycle(Crew* crew, int count, int& maxScore, LinkedList<std::string>&
         if (rankPath(crew->Path) > maxScore) {
             maxScore = rankPath(crew->Path);
             crew->Path.copy(bestPath);
+            crew->visited.copy(bestFlight);
         }
 
         //first end point
@@ -91,19 +98,19 @@ void Graph::cycle(Crew* crew, int count, int& maxScore, LinkedList<std::string>&
     Port* currentPort = this->ports.retrieve(index);
     for (int j = 0; j < currentPort->Flight_list.getLength(); j++) {
         Flight* currentFlight = currentPort->Flight_list.retrieve(j);
-        if (currentFlight->hostes == 0)//List of problems AND CHECK THÝS HOSTES STUATÝON VÝSÝTLÝST
+        if (!crew->visited.search(currentFlight) && checkRole(crew, currentFlight) && checkQual(crew, currentFlight->Qual))//List of problems AND CHECK THÝS HOSTES STUATÝON VÝSÝTLÝST
         {
             // std::cout<<"e3";
             crew->Path.pushBack(currentFlight->P_To);
             std::string previousPos = crew->C_Pos;
             crew->C_Pos = currentFlight->P_To;
-            currentFlight->hostes++;
+            crew->visited.pushBack(currentFlight);
+
             // std::cout<<"e4 ";
-            cycle(crew, count, maxScore, bestPath);
+            cycle(crew, count, maxScore, bestPath, bestFlight);
 
 
-            currentFlight->hostes--;
-
+            crew->visited.remove(crew->visited.getLength() - 1);
             crew->C_Pos = previousPos;                  //Backtrack.
 
             if (crew->Path.getLength() > 0) {
@@ -170,6 +177,14 @@ bool Graph::initFlight(json parsed)
 
 }
 
+bool Graph::initRegulations(json parsed)
+{
+    this->M_hours = parsed["regulations"]["max_flight_hours_monthly"];
+    this->D_hours = parsed["regulations"]["max_duty_hours"];
+    this->R_hours = parsed["regulations"]["min_rest_hours"];
+    return true;
+}
+
 int Graph::rankPath(LinkedList<std::string> path)//TODO: its gonna take the path give it a point from its conttents
 {
     int point = 0;
@@ -180,16 +195,41 @@ int Graph::rankPath(LinkedList<std::string> path)//TODO: its gonna take the path
     return point;
 }
 
-void Graph::wrapperPath(Crew* crew)//Bunu bütün crewlar için çalýþtýracam ztn burada çok biþey yok gibi sadece müsait olup olmama durumu(zaman) önemli gibi.
+void Graph::wrapperPath(Crew* crew)
 {
     int maxScore = -1;
     int count = 0;
     LinkedList<std::string> bestPath;
-    cycle(crew, count, maxScore, bestPath);
+    LinkedList<Flight*> bestFlights;
+    cycle(crew, count, maxScore, bestPath, bestFlights);
     bestPath.copy(crew->Path);
+
+    for (int i = 0; i < bestFlights.getLength(); i++) {
+        bestFlights.retrieve(i)->hostes++;
+    }
+
     for (int i = 0; i < crew->Path.getLength(); i++) {
         std::cout << crew->Path.retrieve(i) << "->";
     }
-    std::cout << "best score for " << crew->id << " is : " << maxScore;
+    std::cout << "best score for " << crew->id << " is : " << maxScore << std::endl;
+
+}
+
+bool Graph::checkQual(Crew* crew, std::string flight)
+{
+    if (crew->Qual.search(flight))return true;
+    return false;
+}
+
+bool Graph::checkRole(Crew* crew, Flight* flight)
+{
+    if (crew->Role == "pilot") {
+        if (flight->hasPilot == true)return false;
+        return true;
+    }
+    else {
+        if (flight->hostes == 1)return false;
+        return true;
+    }
 
 }

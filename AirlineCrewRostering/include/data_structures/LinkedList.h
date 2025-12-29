@@ -24,6 +24,7 @@ public:
     bool isEmpty() const;
     Node* find(int index) const;
     void copy(LinkedList<T>& copy);
+    bool search(T object);
 };
 
 
@@ -203,6 +204,17 @@ void LinkedList<T>::copy(LinkedList<T>& fake) {
         fake.pushBack(this->retrieve(k));
     }
 
+
+
+}
+
+
+template <typename T>
+bool LinkedList<T>::search(T object) {
+    for (int i = 0; i < this->getLength(); i++) {
+        if (this->retrieve(i) == object)return true;
+    }
+    return false;
 
 
 }

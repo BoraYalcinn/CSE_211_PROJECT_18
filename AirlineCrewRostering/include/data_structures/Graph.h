@@ -4,7 +4,7 @@
 #include<string>
 #include"json.hpp"
 #include<fstream>
-#define MAX_QUAL 3
+
 
 
 
@@ -16,11 +16,13 @@ struct Crew {
     std::string id;
     std::string Role;
     std::string S_Pos;
-    std::string Qual[MAX_QUAL];
+    LinkedList<std::string> Qual;
     short Seniority;
     // Data to be kept and processed
     int M_Hour = 0;
-    short D_Hour = 0;
+    int D_Hour = 0;
+    int R_Hour = 0;
+
     std::string C_Pos;
     LinkedList<std::string> Path;
     LinkedList<Flight*> visited;
@@ -31,11 +33,13 @@ struct Flight {
     std::string id;
     std::string P_From;
     std::string P_To;
-    std::string T_From;
-    std::string T_To;
+    int T_From;
+    int T_To;
+    int TD_From;
+    int TD_To;
     std::string Qual;
     bool hasPilot = false;
-    int hostes = 0;
+    short hostes = 0;
     //Constructor
 };
 
@@ -59,15 +63,17 @@ struct Port
 
 class Graph {
 private:
-
-
+    int M_hours;
+    int D_hours;
+    int R_hours;
     bool initPort(nlohmann::json);
     bool initCrew(nlohmann::json);
     bool initFlight(nlohmann::json);
+    bool initRegulations(nlohmann::json);
     int rankPath(LinkedList<std::string>);
-
+    void cycle(Crew*, int, int&, LinkedList<std::string>&, LinkedList<Flight*>&);
 public:
-    void cycle(Crew*, int, int&, LinkedList<std::string>&);//will make private when whole make path completes
+
     LinkedList<Port*> ports;//pre-define for now .
     LinkedList<Flight*> flights;
     LinkedList<Crew*> crew;
@@ -79,7 +85,8 @@ public:
     void addFlight(nlohmann::json);
     void printCrew(LinkedList<Crew*>);
     void wrapperPath(Crew*);
-
+    bool checkQual(Crew*, std::string);
+    bool checkRole(Crew*, Flight*);
 
 };
 
