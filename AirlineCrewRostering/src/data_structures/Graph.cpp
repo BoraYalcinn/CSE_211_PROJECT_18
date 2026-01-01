@@ -20,7 +20,7 @@ Graph::Graph(std::string path) {
 {
 }*/
 
-void Graph::addPort(std::string name)//todo
+void Graph::addPort(std::string name)
 {
     Port* a = new Port(name);
 
@@ -36,7 +36,7 @@ void Graph::addCrew(nlohmann::json CREW)
     toBeAdded->Role = CREW["role"];
     toBeAdded->Seniority = CREW["seniority"];
     for (int i = 0; i < CREW["qualifications"].size(); i++) {
-        toBeAdded->Qual.pushBack(CREW["qualifications"][i]);//not sure
+        toBeAdded->Qual.pushBack(CREW["qualifications"][i]);
     }
     this->crew.pushBack(toBeAdded);
 }
@@ -98,21 +98,21 @@ void Graph::cycle(Crew* crew, int count, int& maxScore, LinkedList<std::string>&
     Port* currentPort = this->ports.retrieve(index);
     for (int j = 0; j < currentPort->Flight_list.getLength(); j++) {
         Flight* currentFlight = currentPort->Flight_list.retrieve(j);
-        if (!crew->visited.search(currentFlight) && checkRole(crew, currentFlight) && checkQual(crew, currentFlight->Qual))//List of problems AND CHECK THÝS HOSTES STUATÝON VÝSÝTLÝST
+        if (!crew->visited.search(currentFlight) && checkRole(crew, currentFlight) && checkQual(crew, currentFlight->Qual) && checkHours(crew, currentFlight))//List of problems AND CHECK THÝS HOSTES STUATÝON VÝSÝTLÝST
         {
             // std::cout<<"e3";
             crew->Path.pushBack(currentFlight->P_To);
             std::string previousPos = crew->C_Pos;
             crew->C_Pos = currentFlight->P_To;
             crew->visited.pushBack(currentFlight);
-
+            addHours(crew, currentFlight);
             // std::cout<<"e4 ";
             cycle(crew, count, maxScore, bestPath, bestFlight);
 
 
             crew->visited.remove(crew->visited.getLength() - 1);
             crew->C_Pos = previousPos;                  //Backtrack.
-
+            resetHours(crew, currentFlight);
             if (crew->Path.getLength() > 0) {
                 crew->Path.remove(crew->Path.getLength() - 1);
             }
@@ -123,6 +123,56 @@ void Graph::cycle(Crew* crew, int count, int& maxScore, LinkedList<std::string>&
 
     }
 
+}
+//we do this and we do check and we do rest and we do rest check add rest into list at the end maybe use rested hours and recreate paths for them.
+void Graph::addHours(Crew* crew, Flight* flight)
+{
+    //rest saatini ekleyecek.
+    if (flight->TD_From == flight->TD_To && crew->CM_Hour == flight->TD_From) {//aygý gün içineki bir uçuþ
+        crew->D_Hour += flight->T_To - flight->T_From;
+        crew->M_Hour += flight->T_To - flight->T_From;
+    }
+    else if (flight->TD_From < flight->TD_To && crew->CM_Hour == flight->TD_From) {
+        crew->M_Hour += ((24 * 60 - flight->T_From) + (flight->T_To));
+        crew->D_Hour = flight->T_To;//gün bitti
+    }
+    else if (flight->TD_From == flight->TD_To && crew->CM_Hour < flight->TD_From) {//diðer güne kadar dinlenmiþ
+        crew->D_Hour = flight->T_To - flight->T_From;
+        crew->M_Hour += flight->T_To - flight->T_From;
+    }
+    crew->CD_Hour = flight->T_To;
+    crew->CM_Hour = flight->TD_To;
+
+}
+
+bool Graph::checkHours(Crew* crew, Flight* flight)
+{//24 hours done
+    if (flight->TD_From == flight->TD_To && crew->CM_Hour == flight->TD_From) {//flight happens thorough same day
+        if (crew->CD_Hour > flight->T_From)return false;
+        if (crew->CM_Hour != flight->TD_From)return false;
+        if ((crew->D_Hour + (flight->T_To - flight->T_From)) > this->D_hours)return false;
+        if ((crew->M_Hour + (flight->T_To - flight->T_From)) > this->M_hours)return false;
+        //rest TODO
+    }
+    else if (flight->TD_From < flight->TD_To && crew->CM_Hour == flight->TD_From) {//uçuþ bir günden diðerine.
+        if (crew->CM_Hour != flight->TD_From)return false;
+        if (crew->CD_Hour > flight->T_From)return false;
+        if ((crew->D_Hour + (24 * 60 - flight->T_From)) > this->D_hours)return false;
+        if ((crew->M_Hour + (24 * 60 - flight->T_From) + (flight->T_To)) > this->M_hours)return false;
+        //rest 
+    }
+    else if (flight->TD_From == flight->TD_To && crew->CM_Hour == flight->TD_From + 1) {
+        if ((crew->M_Hour + (flight->T_To - flight->T_From)) > this->M_hours)return false;
+        //rest
+    }
+    else if (crew->CM_Hour > flight->TD_From) {//geçmiþten kalan bir uçuþ.
+        return false;
+    }
+    return true;
+}
+
+void Graph::resetHours(Crew*, Flight*)
+{//TODO
 }
 
 bool Graph::initPort(json parsed)
@@ -179,9 +229,9 @@ bool Graph::initFlight(json parsed)
 
 bool Graph::initRegulations(json parsed)
 {
-    this->M_hours = parsed["regulations"]["max_flight_hours_monthly"];
-    this->D_hours = parsed["regulations"]["max_duty_hours"];
-    this->R_hours = parsed["regulations"]["min_rest_hours"];
+    this->M_hours = 60 * parsed["regulations"]["max_flight_hours_monthly"];//in minutes
+    this->D_hours = 60 * parsed["regulations"]["max_duty_hours"];
+    this->R_hours = 60 * parsed["regulations"]["min_rest_hours"];
     return true;
 }
 

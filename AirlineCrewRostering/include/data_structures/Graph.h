@@ -22,10 +22,13 @@ struct Crew {
     int M_Hour = 0;
     int D_Hour = 0;
     int R_Hour = 0;
-
+    //to check if flight elligible
+    int CD_Hour = 0;
+    int CM_Hour = 0;
     std::string C_Pos;
     LinkedList<std::string> Path;
     LinkedList<Flight*> visited;
+    LinkedList<std::pair<int, int>> Rested;
     // Constructor
 };
 
@@ -66,6 +69,12 @@ private:
     int M_hours;
     int D_hours;
     int R_hours;
+    void addHours(Crew*, Flight*);//TODO
+    bool checkHours(Crew*, Flight*);//TODO
+    void addRest(Crew*, Flight*);//TODO
+    bool checkFlight();//TODO
+    void resetHours(Crew*, Flight*);
+
     bool initPort(nlohmann::json);
     bool initCrew(nlohmann::json);
     bool initFlight(nlohmann::json);
