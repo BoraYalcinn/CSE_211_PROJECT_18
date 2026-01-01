@@ -1,16 +1,10 @@
-//
-// Created by Bora Yalçın on 12/13/2025.
-//
-
-#ifndef CSE_211_PROJECT_18_DYNAMICMAP_H
-#define CSE_211_PROJECT_18_DYNAMICMAP_H
+#ifndef DYNAMICMAP_H
+#define DYNAMICMAP_H
 
 #include "DynamicArray.h"
-#include "LinkedList.h"
 
 template<typename K, typename V>
 class DynamicMap {
-
 private:
     struct Entry {
         K key;
@@ -20,25 +14,62 @@ private:
     DynamicArray<Entry> entries;
     int size;
 
-    int findKeyIndex(const K& key) const;
-
 public:
-    DynamicMap();
-    DynamicMap(const DynamicMap& other);
-    ~DynamicMap();
+    DynamicMap() : size(0) {}
 
-    void put(const K& key, const V& value);
-    bool remove(const K& key);
-    bool containsKey(const K& key) const;
+    DynamicMap(const DynamicMap& other)
+        : entries(other.entries), size(other.size) {}
 
-    // get fonksiyonlarından bir tanesi okumak diğeri değiştirmek için
-    V& get(const K& key);
-    const V& get(const K& key) const;
+    ~DynamicMap() = default;
 
+    void put(const K& key, const V& value) {
+        for (int i = 0; i < size; i++) {
+            if (entries[i].key == key) {
+                entries[i].value = value;
+                return;
+            }
+        }
+        Entry e{key, value};
+        entries.add(e);
+        size++;
+    }
 
-    int getSize() const;
-    bool isEmpty() const;
+    bool remove(const K& key) {
+        for (int i = 0; i < size; i++) {
+            if (entries[i].key == key) {
+                for (int j = i; j < size - 1; j++)
+                    entries[j] = entries[j + 1];
+                size--;
+                return true;
+            }
+        }
+        return false;
+    }
 
+    bool containsKey(const K& key) const {
+        for (int i = 0; i < size; i++) {
+            if (entries[i].key == key)
+                return true;
+        }
+        return false;
+    }
+
+    V* get(const K& key) {
+        for (int i = 0; i < size; i++)
+            if (entries[i].key == key)
+                return &entries[i].value;
+        return nullptr;
+    }
+
+    const V* get(const K& key) const {
+        for (int i = 0; i < size; i++)
+            if (entries[i].key == key)
+                return &entries[i].value;
+        return nullptr;
+    }
+
+    int getSize() const { return size; }
+    bool isEmpty() const { return size == 0; }
 };
 
-#endif //CSE_211_PROJECT_18_DYNAMICMAP_H
+#endif
