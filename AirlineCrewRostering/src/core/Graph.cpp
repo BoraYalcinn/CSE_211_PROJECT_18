@@ -323,7 +323,7 @@ void Graph::wrapperPath(Crew* crew) {
 
     cycle(crew, count, maxScore, bestPath, bestFlights);
 
-    // 🔥 FALLBACK (attendant için)
+    // fallback (attendant için)
     if (maxScore == -1 && crew->Role == "attendant") {
         // mevcut path’i koru (en az base)
         bestPath.copy(crew->Path);
