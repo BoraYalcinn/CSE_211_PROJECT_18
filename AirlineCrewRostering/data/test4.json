@@ -1,0 +1,49 @@
+{
+  "crew": [
+    {"id": "C1", "role": "pilot", "base": "JFK", "qualifications": ["B737","A320"], "seniority": 1},
+    {"id": "C2", "role": "pilot", "base": "JFK", "qualifications": ["B737"], "seniority": 2},
+    {"id": "C3", "role": "pilot", "base": "SFO", "qualifications": ["A320"], "seniority": 3},
+    {"id": "C4", "role": "pilot", "base": "ORD", "qualifications": ["B737","A320"], "seniority": 4},
+    {"id": "C5", "role": "attendant", "base": "LAX", "qualifications": ["B737"], "seniority": 1},
+    {"id": "C6", "role": "attendant", "base": "SFO", "qualifications": ["A320"], "seniority": 2},
+    {"id": "C7", "role": "attendant", "base": "JFK", "qualifications": ["B737","A320"], "seniority": 3},
+    {"id": "C8", "role": "attendant", "base": "ORD", "qualifications": ["B737"], "seniority": 4},
+    {"id": "C9", "role": "pilot", "base": "LAX", "qualifications": ["B737"], "seniority": 5},
+    {"id": "C10", "role": "pilot", "base": "SFO", "qualifications": ["A320"], "seniority": 6},
+    {"id": "C11", "role": "attendant", "base": "ORD", "qualifications": ["A320"], "seniority": 5},
+    {"id": "C12", "role": "attendant", "base": "LAX", "qualifications": ["B737"], "seniority": 6}
+  ],
+  "flights": [
+    {"id": "FL100", "from": "JFK", "to": "LAX", "depart":{"day":1,"time":"06:00"}, "arrive":{"day":1,"time":"09:00"}, "aircraft":"B737"},
+    {"id": "FL101", "from": "LAX", "to": "SFO", "depart":{"day":1,"time":"10:30"}, "arrive":{"day":1,"time":"12:00"}, "aircraft":"B737"},
+    {"id": "FL102", "from": "SFO", "to": "ORD", "depart":{"day":1,"time":"13:00"}, "arrive":{"day":1,"time":"18:00"}, "aircraft":"A320"},
+    {"id": "FL103", "from": "ORD", "to": "JFK", "depart":{"day":1,"time":"19:00"}, "arrive":{"day":1,"time":"22:00"}, "aircraft":"A320"},
+    {"id": "FL104", "from": "JFK", "to": "SFO", "depart":{"day":2,"time":"05:00"}, "arrive":{"day":2,"time":"08:00"}, "aircraft":"A320"},
+    {"id": "FL105", "from": "SFO", "to": "LAX", "depart":{"day":2,"time":"09:00"}, "arrive":{"day":2,"time":"10:30"}, "aircraft":"B737"},
+    {"id": "FL106", "from": "LAX", "to": "ORD", "depart":{"day":2,"time":"11:30"}, "arrive":{"day":2,"time":"16:00"}, "aircraft":"B737"},
+    {"id": "FL107", "from": "ORD", "to": "JFK", "depart":{"day":2,"time":"17:00"}, "arrive":{"day":2,"time":"20:00"}, "aircraft":"A320"},
+    {"id": "FL108", "from": "JFK", "to": "LAX", "depart":{"day":3,"time":"06:00"}, "arrive":{"day":3,"time":"09:00"}, "aircraft":"B737"},
+    {"id": "FL109", "from": "LAX", "to": "SFO", "depart":{"day":3,"time":"10:30"}, "arrive":{"day":3,"time":"12:00"}, "aircraft":"A320"},
+    {"id": "FL110", "from": "SFO", "to": "ORD", "depart":{"day":3,"time":"13:00"}, "arrive":{"day":3,"time":"18:00"}, "aircraft":"A320"},
+    {"id": "FL111", "from": "ORD", "to": "JFK", "depart":{"day":3,"time":"19:00"}, "arrive":{"day":3,"time":"22:00"}, "aircraft":"B737"},
+    {"id": "FL112", "from": "JFK", "to": "ORD", "depart":{"day":4,"time":"07:00"}, "arrive":{"day":4,"time":"10:00"}, "aircraft":"A320"},
+    {"id": "FL113", "from": "ORD", "to": "SFO", "depart":{"day":4,"time":"11:00"}, "arrive":{"day":4,"time":"16:00"}, "aircraft":"B737"},
+    {"id": "FL114", "from": "SFO", "to": "LAX", "depart":{"day":4,"time":"17:00"}, "arrive":{"day":4,"time":"18:30"}, "aircraft":"A320"},
+    {"id": "FL115", "from": "LAX", "to": "JFK", "depart":{"day":4,"time":"19:30"}, "arrive":{"day":4,"time":"22:30"}, "aircraft":"B737"},
+    {"id": "FL116", "from": "JFK", "to": "SFO", "depart":{"day":5,"time":"06:00"}, "arrive":{"day":5,"time":"09:00"}, "aircraft":"A320"},
+    {"id": "FL117", "from": "SFO", "to": "ORD", "depart":{"day":5,"time":"10:00"}, "arrive":{"day":5,"time":"15:00"}, "aircraft":"B737"},
+    {"id": "FL118", "from": "ORD", "to": "LAX", "depart":{"day":5,"time":"16:00"}, "arrive":{"day":5,"time":"20:00"}, "aircraft":"A320"},
+    {"id": "FL119", "from": "LAX", "to": "JFK", "depart":{"day":5,"time":"21:00"}, "arrive":{"day":5,"time":"00:00"}, "aircraft":"B737"},
+    {"id": "FL120", "from": "JFK", "to": "LAX", "depart":{"day":6,"time":"05:00"}, "arrive":{"day":6,"time":"08:00"}, "aircraft":"B737"},
+    {"id": "FL121", "from": "LAX", "to": "SFO", "depart":{"day":6,"time":"09:00"}, "arrive":{"day":6,"time":"10:30"}, "aircraft":"A320"},
+    {"id": "FL122", "from": "SFO", "to": "ORD", "depart":{"day":6,"time":"11:30"}, "arrive":{"day":6,"time":"16:00"}, "aircraft":"B737"},
+    {"id": "FL123", "from": "ORD", "to": "JFK", "depart":{"day":6,"time":"17:00"}, "arrive":{"day":6,"time":"20:00"}, "aircraft":"A320"},
+    {"id": "FL124", "from": "JFK", "to": "SFO", "depart":{"day":7,"time":"06:00"}, "arrive":{"day":7,"time":"09:00"}, "aircraft":"A320"},
+    {"id": "FL125", "from": "SFO", "to": "LAX", "depart":{"day":7,"time":"10:00"}, "arrive":{"day":7,"time":"11:30"}, "aircraft":"B737"}
+  ],
+  "regulations": {
+    "max_duty_hours": 14,
+    "min_rest_hours": 10,
+    "max_flight_hours_monthly": 120
+  }
+}

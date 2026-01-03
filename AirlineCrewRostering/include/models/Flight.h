@@ -18,6 +18,7 @@ public:
 
     bool hasPilot = false;
     int hostesCount = 0;
+    short hostes = 0;
 
     Flight() = default;
 };

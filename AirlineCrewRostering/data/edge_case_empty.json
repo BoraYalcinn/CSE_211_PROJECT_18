@@ -1,9 +1,18 @@
 {
+  "crew": [],
+  "flights": [
+    {
+      "id": "FL200",
+      "from": "JFK",
+      "to": "LAX",
+      "depart": {"day": 1, "time": "09:00"},
+      "arrive": {"day": 1, "time": "12:00"},
+      "aircraft": "A320"
+    }
+  ],
   "regulations": {
     "max_duty_hours": 14,
     "min_rest_hours": 10,
     "max_flight_hours_monthly": 100
-  },
-  "flights": [],
-  "crew": []
+  }
 }

@@ -1,62 +1,107 @@
+#include "frontend/ui.h"
+#include <ftxui/component/component.hpp>
+#include <ftxui/component/screen_interactive.hpp>
 #include <ftxui/dom/elements.hpp>
-#include <ftxui/screen/screen.hpp>
-#include "core/Validation.h"
 #include <fstream>
-#include <iostream>
+#include <sstream>
+#include "core/Graph.h"
 
 using namespace ftxui;
 
-int main() {
-    // JSON dosyasını yükle
-    std::string jsonPath = "C:/Users/boray/CLionProjects/CSE_211_PROJECT_18/AirlineCrewRostering/data/input_default.json";
-    std::ifstream file(jsonPath);
-    if (!file.is_open()) {
-        std::cerr << "Could not open JSON file!\n";
-        return 1;
+#include "frontend/ui.h"
+#include <ftxui/component/component.hpp>
+#include <ftxui/component/screen_interactive.hpp>
+#include <ftxui/dom/elements.hpp>
+
+#include <string>
+
+using namespace ftxui;
+
+void printLine() {
+    std::cout << "--------------------------------------------\n";
+}
+
+std::string FilePicker() {
+    ScreenInteractive screen = ScreenInteractive::TerminalOutput();
+
+    // ---------------- STATE ----------------
+    std::string json_path = "data/test1.json";
+    bool loaded = false;
+
+    // ---------------- COMPONENTS ----------------
+    auto input = Input(&json_path, "JSON file path");
+
+    auto load_button = Button("Load JSON", [&] {
+        loaded = true;         // JSON seçildi
+        screen.Exit();         // UI’dan çık
+    });
+
+    // ---------------- CONTAINER ----------------
+    auto container = Container::Vertical({
+        input,
+        load_button
+    });
+
+    // ---------------- RENDERER ----------------
+    auto renderer = Renderer(container, [&] {
+        return vbox({
+            text("✈ Airline Crew Rostering - JSON Path Picker") | bold | center,
+            separator(),
+            text("Enter JSON file path:"),
+            input->Render(),
+            load_button->Render() | center
+        }) | border;
+    });
+
+    // ---------------- LOOP ----------------
+    screen.Loop(renderer);
+
+    // ---------------- RETURN ----------------
+    if (loaded)
+        return json_path;  // seçilen JSON path’i
+    return "";             // hiçbir şey seçilmediyse boş string
+}
+
+
+void RunUI() {
+    std::string json_path = FilePicker();
+
+    Graph graph(json_path);
+
+    Elements lines;
+
+    // Crew sayısını yaz
+    lines.push_back(
+        text("Crew count: " + std::to_string(graph.crew.getLength())) | bold
+    );
+    lines.push_back(separator());
+
+    // Eğer crew yoksa bunu net görelim
+    if (graph.crew.getLength() == 0) {
+        lines.push_back(text("NO CREW FOUND ❌"));
     }
 
-    Validation val(jsonPath);
+    // Her crew için path bas
+    for (int i = 0; i < graph.crew.getLength(); i++) {
+        Crew* c = graph.crew.retrieve(i);
 
-    // UI için içerik oluşturalım
-    std::vector<Element> rows;
+        graph.wrapperPath(c);
 
-    rows.push_back(text("Crew List:") | bold);
-
-    for (int i = 0; i < val.crew.getLength(); i++) {
-        Crew* c = val.crew.retrieve(i);
-        std::string info =
-            "ID: " + c->id +
-            " | Role: " + c->Role +
-            " | Base: " + c->S_Pos;
-        rows.push_back(text(info));
-    }
-
-    // Bir separator ekleyelim
-    rows.push_back(separator());
-
-    rows.push_back(text("Auto Computing Best Path...") | color(Color::Green));
-
-    // Best path sonuçlarını göster
-    for (int i = 0; i < val.crew.getLength(); i++) {
-        Crew* c = val.crew.retrieve(i);
-        val.wrapperPath(c);
-
-        std::string pathText = "Crew " + c->id + " Path: ";
-        for (int j = 0; j < c->Path.getLength(); ++j) {
-            pathText += c->Path.retrieve(j);
-            if (j + 1 < c->Path.getLength()) pathText += " -> ";
+        std::string path;
+        for (int j = 0; j < c->Path.getLength(); j++) {
+            path += c->Path.retrieve(j);
+            if (j + 1 < c->Path.getLength())
+                path += " -> ";
         }
 
-        rows.push_back(text(pathText));
+        lines.push_back(
+            text("Crew " + c->id + ": " + path)
+        );
     }
 
-    // UI layout
-    auto document = vbox(std::move(rows));
-
-    auto screen = Screen::Create(Dimension::Full(), Dimension::Fit(document));
-
+    // Render
+    auto document = vbox(lines);
+    Screen screen = Screen::Create(Dimension::Fit(document));
     Render(screen, document);
-    std::cout << screen.ToString() << std::endl;
-
-    return 0;
+    screen.Print();
 }

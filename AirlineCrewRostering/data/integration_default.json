@@ -1,0 +1,56 @@
+{
+  "crew": [
+    {
+      "id": "C1",
+      "role": "pilot",
+      "base": "JFK",
+      "qualifications": ["B737"],
+      "seniority": 1
+    },
+    {
+      "id": "C2",
+      "role": "pilot",
+      "base": "LAX",
+      "qualifications": ["B737", "A320"],
+      "seniority": 2
+    },
+    {
+      "id": "C3",
+      "role": "attendant",
+      "base": "JFK",
+      "qualifications": ["B737"],
+      "seniority": 1
+    }
+  ],
+  "flights": [
+    {
+      "id": "FL100",
+      "from": "JFK",
+      "to": "LAX",
+      "depart": {"day": 1,"time":"08:00"},
+      "arrive": {"day": 1,"time":"11:00"},
+      "aircraft": "B737"
+    },
+    {
+      "id": "FL101",
+      "from": "LAX",
+      "to": "SFO",
+      "depart": {"day": 1,"time":"13:00"},
+      "arrive": {"day": 1,"time":"14:30"},
+      "aircraft": "B737"
+    },
+    {
+      "id": "FL102",
+      "from": "SFO",
+      "to": "LAX",
+      "depart": {"day": 1,"time":"16:00"},
+      "arrive": {"day": 1,"time":"18:00"},
+      "aircraft": "B737"
+    }
+  ],
+  "regulations": {
+    "max_duty_hours": 14,
+    "min_rest_hours": 10,
+    "max_flight_hours_monthly": 100
+  }
+}
