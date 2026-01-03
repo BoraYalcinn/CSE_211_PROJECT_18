@@ -69,7 +69,11 @@ file(GLOB_RECURSE CORE_SOURCES
         ${SRC_DIR}/core/*.cpp
 )
 
-add_library(crew_core ${CORE_SOURCES})
+add_library(crew_core ${CORE_SOURCES}
+        tests/unit/test_dynamic_array.cpp
+        tests/unit/test_dynamic_map.cpp
+        tests/integration/test_integration_default.cpp
+        tests/unit/test_linked_list.cpp)
 
 target_include_directories(crew_core PUBLIC
         ${INC_DIR}

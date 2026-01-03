@@ -305,7 +305,7 @@ bool Graph::initRegulations(json parsed) {
 }
 
 int Graph::rankPath(LinkedList<std::string>
-                        path)  // TODO: its gonna take the path give it a point from its conttents
+                        path)  // TODO: its gonna take the path give it a point from its contents
 {
     int point = 0;
 
