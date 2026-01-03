@@ -100,19 +100,22 @@ void Graph::cycle(Crew* crew, int count, int& maxScore, LinkedList<std::string>&
         Flight* currentFlight = currentPort->Flight_list.retrieve(j);
         if (!crew->visited.search(currentFlight) && checkRole(crew, currentFlight) && checkQual(crew, currentFlight->Qual) && checkHours(crew, currentFlight))//List of problems AND CHECK THÝS HOSTES STUATÝON VÝSÝTLÝST
         {
-            // std::cout<<"e3";
+
             crew->Path.pushBack(currentFlight->P_To);
             std::string previousPos = crew->C_Pos;
             crew->C_Pos = currentFlight->P_To;
             crew->visited.pushBack(currentFlight);
-            addHours(crew, currentFlight);
+            Flight* prevFlight = crew->visited.retrieve(crew->visited.getLength() - 1);
             // std::cout<<"e4 ";
+            int prevDHour = crew->D_Hour;
+            addHours(crew, currentFlight);
+
             cycle(crew, count, maxScore, bestPath, bestFlight);
 
-
+            resetHours(crew, prevFlight, prevDHour);
             crew->visited.remove(crew->visited.getLength() - 1);
             crew->C_Pos = previousPos;                  //Backtrack.
-            resetHours(crew, currentFlight);
+
             if (crew->Path.getLength() > 0) {
                 crew->Path.remove(crew->Path.getLength() - 1);
             }
@@ -142,12 +145,16 @@ void Graph::addHours(Crew* crew, Flight* flight)
     }
     crew->CD_Hour = flight->T_To;
     crew->CM_Hour = flight->TD_To;
-
+    std::cout << crew->CM_Hour << std::endl;
 }
 
 bool Graph::checkHours(Crew* crew, Flight* flight)
 {//24 hours done
-    if (flight->TD_From == flight->TD_To && crew->CM_Hour == flight->TD_From) {//flight happens thorough same day
+
+    if (crew->CM_Hour > flight->TD_From || crew->CM_Hour > flight->TD_To) {//geçmiþten kalan bir uçuþ.
+        return false;
+    }
+    else if (flight->TD_From == flight->TD_To && crew->CM_Hour == flight->TD_From) {//flight happens thorough same day
         if (crew->CD_Hour > flight->T_From)return false;
         if (crew->CM_Hour != flight->TD_From)return false;
         if ((crew->D_Hour + (flight->T_To - flight->T_From)) > this->D_hours)return false;
@@ -165,14 +172,29 @@ bool Graph::checkHours(Crew* crew, Flight* flight)
         if ((crew->M_Hour + (flight->T_To - flight->T_From)) > this->M_hours)return false;
         //rest
     }
-    else if (crew->CM_Hour > flight->TD_From) {//geçmiþten kalan bir uçuþ.
-        return false;
-    }
+
     return true;
 }
 
-void Graph::resetHours(Crew*, Flight*)
-{//TODO
+void Graph::resetHours(Crew* crew, Flight* flight, int prevDHour)
+{
+    //rest saatini çýkaracak.
+    if (flight->TD_From == flight->TD_To && crew->CM_Hour == flight->TD_From) {//aygý gün içineki bir uçuþ 8 12 16
+        crew->D_Hour = prevDHour;
+        crew->M_Hour -= flight->T_To - flight->T_From;
+    }
+    else if (flight->TD_From < flight->TD_To && crew->CM_Hour == flight->TD_From) {// 16 18 1.30
+        crew->M_Hour -= ((24 * 60 - flight->T_From) + (flight->T_To));
+        crew->D_Hour = prevDHour;//gün bitti 
+    }
+    else if (flight->TD_From == flight->TD_To && crew->CM_Hour < flight->TD_From) {//diðer güne kadar dinlenmiþ 22 2 5
+        crew->D_Hour = prevDHour;
+        crew->M_Hour -= flight->T_To - flight->T_From;
+    }
+    crew->CD_Hour = flight->T_From;
+    crew->CM_Hour = flight->TD_From;
+
+
 }
 
 bool Graph::initPort(json parsed)
@@ -229,9 +251,12 @@ bool Graph::initFlight(json parsed)
 
 bool Graph::initRegulations(json parsed)
 {
-    this->M_hours = 60 * parsed["regulations"]["max_flight_hours_monthly"];//in minutes
-    this->D_hours = 60 * parsed["regulations"]["max_duty_hours"];
-    this->R_hours = 60 * parsed["regulations"]["min_rest_hours"];
+    this->M_hours = parsed["regulations"]["max_flight_hours_monthly"];//in minutes
+    this->D_hours = parsed["regulations"]["max_duty_hours"];
+    this->R_hours = parsed["regulations"]["min_rest_hours"];
+    this->M_hours = this->M_hours * 60;
+    this->D_hours = this->D_hours * 60;
+    this->R_hours = this->R_hours * 60;
     return true;
 }
 

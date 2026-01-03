@@ -72,8 +72,8 @@ private:
     void addHours(Crew*, Flight*);//TODO
     bool checkHours(Crew*, Flight*);//TODO
     void addRest(Crew*, Flight*);//TODO
-    bool checkFlight();//TODO
-    void resetHours(Crew*, Flight*);
+    bool checkFlight();//TODO what does this means?
+    void resetHours(Crew*, Flight*, int);
 
     bool initPort(nlohmann::json);
     bool initCrew(nlohmann::json);
