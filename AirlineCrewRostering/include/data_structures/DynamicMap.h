@@ -3,7 +3,7 @@
 
 #include "DynamicArray.h"
 
-template<typename K, typename V>
+template <typename K, typename V>
 class DynamicMap {
 private:
     struct Entry {
@@ -17,8 +17,7 @@ private:
 public:
     DynamicMap() : size(0) {}
 
-    DynamicMap(const DynamicMap& other)
-        : entries(other.entries), size(other.size) {}
+    DynamicMap(const DynamicMap& other) : entries(other.entries), size(other.size) {}
 
     ~DynamicMap() = default;
 

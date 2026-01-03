@@ -6,32 +6,29 @@
 #define CSE211_PROJECT_GRAPH_H
 
 #include "../data_structures/LinkedList.h"
-#include<iostream>
-#include<string>
-
-#include"nlohmann/json.hpp"
-#include<fstream>
-
+#include "models/Crew.h"
 #include "models/Flight.h"
 #include "models/Port.h"
-#include "models/Crew.h"
+#include "nlohmann/json.hpp"
+
+#include <fstream>
+#include <iostream>
+#include <string>
 
 #pragma once
 #include <iostream>
-#include <string>
 #include <sstream>
-
-
+#include <string>
 
 class Graph {
 private:
     int M_hours;
     int D_hours;
     int R_hours;
-    void addHours(Crew*, Flight*);//TODO
-    bool checkHours(Crew*, Flight*);//TODO
-    void addRest(Crew*, Flight*);//TODO
-    bool checkFlight();//TODO what does this means?
+    void addHours(Crew*, Flight*);    // TODO
+    bool checkHours(Crew*, Flight*);  // TODO
+    void addRest(Crew*, Flight*);     // TODO
+    bool checkFlight();               // TODO what does this means?
     void resetHours(Crew*, Flight*, int);
 
     bool initPort(nlohmann::json&);
@@ -40,9 +37,9 @@ private:
     bool initRegulations(nlohmann::json);
     int rankPath(LinkedList<std::string>);
     void cycle(Crew*, int, int&, LinkedList<std::string>&, LinkedList<Flight*>&);
-public:
 
-    LinkedList<Port*> ports;//pre-define for now .
+public:
+    LinkedList<Port*> ports;  // pre-define for now .
     LinkedList<Flight*> flights;
     LinkedList<Crew*> crew;
     // Destructor todo at the end
@@ -62,7 +59,6 @@ public:
 
     bool checkQual(Crew*, std::string);
     bool checkRole(Crew*, Flight*);
-
 };
 
-#endif //CSE211_PROJECT_GRAPH_H
+#endif  // CSE211_PROJECT_GRAPH_H

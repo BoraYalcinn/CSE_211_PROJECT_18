@@ -15,7 +15,7 @@ private:
 
 public:
     LinkedList();
-    LinkedList(const LinkedList& other); // Deep Copy
+    LinkedList(const LinkedList& other);  // Deep Copy
     ~LinkedList();
     LinkedList<T>& operator=(const LinkedList<T>& other);
 
@@ -71,7 +71,8 @@ template <typename T>
 LinkedList<T>& LinkedList<T>::operator=(const LinkedList<T>& other) {
     if (this != &other) {
         // Clear current list
-        while (!isEmpty()) remove(0);
+        while (!isEmpty())
+            remove(0);
 
         // Deep copy
         Node* current = other.head;
@@ -103,7 +104,8 @@ void LinkedList<T>::pushBack(const T& data) {
         head = newNode;
     } else {
         Node* current = head;
-        while (current->next != nullptr) current = current->next;
+        while (current->next != nullptr)
+            current = current->next;
         current->next = newNode;
     }
     ++size;
@@ -114,12 +116,16 @@ void LinkedList<T>::pushBack(const T& data) {
 // ---------------------------------------------------------
 template <typename T>
 bool LinkedList<T>::insert(int index, const T& data) {
-    if (index < 0 || index > size) return false;
-    if (index == 0) return (pushFront(data), true);
-    if (index == size) return (pushBack(data), true);
+    if (index < 0 || index > size)
+        return false;
+    if (index == 0)
+        return (pushFront(data), true);
+    if (index == size)
+        return (pushBack(data), true);
 
     Node* prev = find(index - 1);
-    if (!prev) return false;
+    if (!prev)
+        return false;
     Node* newNode = new Node{data, prev->next};
     prev->next = newNode;
     ++size;
@@ -131,7 +137,8 @@ bool LinkedList<T>::insert(int index, const T& data) {
 // ---------------------------------------------------------
 template <typename T>
 bool LinkedList<T>::remove(int index) {
-    if (index < 0 || index >= size) return false;
+    if (index < 0 || index >= size)
+        return false;
 
     Node* toDelete = nullptr;
     if (index == 0) {
@@ -139,7 +146,8 @@ bool LinkedList<T>::remove(int index) {
         head = head->next;
     } else {
         Node* prev = find(index - 1);
-        if (!prev || !prev->next) return false;
+        if (!prev || !prev->next)
+            return false;
         toDelete = prev->next;
         prev->next = toDelete->next;
     }
@@ -154,7 +162,8 @@ bool LinkedList<T>::remove(int index) {
 template <typename T>
 T LinkedList<T>::retrieve(int index) const {
     Node* node = find(index);
-    if (!node) throw std::out_of_range("Index out of range");
+    if (!node)
+        throw std::out_of_range("Index out of range");
     return node->data;
 }
 
@@ -179,9 +188,11 @@ bool LinkedList<T>::isEmpty() const {
 // ---------------------------------------------------------
 template <typename T>
 typename LinkedList<T>::Node* LinkedList<T>::find(int index) const {
-    if (index < 0 || index >= size) return nullptr;
+    if (index < 0 || index >= size)
+        return nullptr;
     Node* current = head;
-    for (int i = 0; i < index; ++i) current = current->next;
+    for (int i = 0; i < index; ++i)
+        current = current->next;
     return current;
 }
 
@@ -190,7 +201,8 @@ typename LinkedList<T>::Node* LinkedList<T>::find(int index) const {
 // ---------------------------------------------------------
 template <typename T>
 void LinkedList<T>::copy(LinkedList<T>& copyList) {
-    while (!copyList.isEmpty()) copyList.remove(0);
+    while (!copyList.isEmpty())
+        copyList.remove(0);
     Node* current = head;
     while (current != nullptr) {
         copyList.pushBack(current->data);
@@ -205,10 +217,11 @@ template <typename T>
 bool LinkedList<T>::search(T object) {
     Node* current = head;
     while (current != nullptr) {
-        if (current->data == object) return true;
+        if (current->data == object)
+            return true;
         current = current->next;
     }
     return false;
 }
 
-#endif // LINKEDLIST_H
+#endif  // LINKEDLIST_H

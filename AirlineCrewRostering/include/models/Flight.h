@@ -9,10 +9,10 @@ public:
     std::string P_From;
     std::string P_To;
 
-    int T_From; // departure time in minutes
-    int T_To;   // arrival time in minutes
-    int TD_From; // departure day
-    int TD_To;   // arrival day
+    int T_From;   // departure time in minutes
+    int T_To;     // arrival time in minutes
+    int TD_From;  // departure day
+    int TD_To;    // arrival day
 
     std::string Qual;
 

@@ -23,9 +23,8 @@ private:
 
     void grow(int minCapacity) {
         int oldCapacity = capacity;
-        int newCapacity = calculateNeedLength(oldCapacity,
-                                              minCapacity - oldCapacity,
-                                              oldCapacity >> 1);
+        int newCapacity =
+            calculateNeedLength(oldCapacity, minCapacity - oldCapacity, oldCapacity >> 1);
 
         T* newBuffer = new T[newCapacity];
         for (int i = 0; i < size; i++)
@@ -37,23 +36,17 @@ private:
     }
 
 public:
-    DynamicArray()
-        : buffer(new T[DEFAULT_CAPACITY]), size(0), capacity(DEFAULT_CAPACITY) {}
+    DynamicArray() : buffer(new T[DEFAULT_CAPACITY]), size(0), capacity(DEFAULT_CAPACITY) {}
 
-    DynamicArray(int cap)
-        : buffer(new T[cap]), size(0), capacity(cap) {}
+    DynamicArray(int cap) : buffer(new T[cap]), size(0), capacity(cap) {}
 
     DynamicArray(const DynamicArray& other)
-        : buffer(new T[other.capacity]),
-          size(other.size),
-          capacity(other.capacity) {
+        : buffer(new T[other.capacity]), size(other.size), capacity(other.capacity) {
         for (int i = 0; i < size; i++)
             buffer[i] = other.buffer[i];
     }
 
-    ~DynamicArray() {
-        delete[] buffer;
-    }
+    ~DynamicArray() { delete[] buffer; }
 
     void add(const T& element) {
         if (size == capacity)
@@ -61,17 +54,14 @@ public:
         buffer[size++] = element;
     }
 
-    T& operator[](int index) {
-        return buffer[index];
-    }
+    T& operator[](int index) { return buffer[index]; }
 
-    const T& operator[](int index) const {
-        return buffer[index];
-    }
+    const T& operator[](int index) const { return buffer[index]; }
 
     bool search(const T& value) {
-        for (int i= 0; i < size;i++) {
-            if (buffer[i] == value)return true;
+        for (int i = 0; i < size; i++) {
+            if (buffer[i] == value)
+                return true;
         }
         return false;
     }

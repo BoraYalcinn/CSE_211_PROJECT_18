@@ -2,16 +2,15 @@
 #define SYSTEMSTATE_H
 
 #include "data_structures/DynamicArray.h"
-#include "models/Port.h"
 #include "models/Crew.h"
 #include "models/Flight.h"
+#include "models/Port.h"
 
 // SystemState: tüm programın güncel durumunu tutar
 struct SystemState {
     DynamicArray<Crew*> crews;
     DynamicArray<Flight*> flights;
     DynamicArray<Port*> ports;
-
 
     ~SystemState() {
         for (int i = 0; i < crews.getSize(); i++) {
