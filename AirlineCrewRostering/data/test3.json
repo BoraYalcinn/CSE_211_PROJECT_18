@@ -1,0 +1,27 @@
+{
+  "crew": [
+    {"id": "C1", "role": "pilot", "base": "JFK", "qualifications": ["B737", "A320"], "seniority": 1},
+    {"id": "C2", "role": "pilot", "base": "JFK", "qualifications": ["B737"], "seniority": 2},
+    {"id": "C3", "role": "attendant", "base": "LAX", "qualifications": ["B737"], "seniority": 1},
+    {"id": "C4", "role": "attendant", "base": "LAX", "qualifications": ["A320"], "seniority": 2},
+    {"id": "C5", "role": "pilot", "base": "SFO", "qualifications": ["A320"], "seniority": 3},
+    {"id": "C6", "role": "attendant", "base": "SFO", "qualifications": ["B737", "A320"], "seniority": 1}
+  ],
+  "flights": [
+    {"id": "FL100", "from": "JFK", "to": "LAX", "depart": {"day":1,"time":"08:00"}, "arrive": {"day":1,"time":"11:00"}, "aircraft":"B737"},
+    {"id": "FL101", "from": "LAX", "to": "SFO", "depart": {"day":1,"time":"13:00"}, "arrive": {"day":1,"time":"14:30"}, "aircraft":"B737"},
+    {"id": "FL102", "from": "SFO", "to": "LAX", "depart": {"day":1,"time":"16:00"}, "arrive": {"day":1,"time":"18:00"}, "aircraft":"A320"},
+    {"id": "FL103", "from": "LAX", "to": "JFK", "depart": {"day":1,"time":"20:00"}, "arrive": {"day":1,"time":"23:00"}, "aircraft":"B737"},
+    {"id": "FL104", "from": "JFK", "to": "SFO", "depart": {"day":2,"time":"07:00"}, "arrive": {"day":2,"time":"10:00"}, "aircraft":"A320"},
+    {"id": "FL105", "from": "SFO", "to": "JFK", "depart": {"day":2,"time":"12:00"}, "arrive": {"day":2,"time":"15:00"}, "aircraft":"A320"},
+    {"id": "FL106", "from": "LAX", "to": "SFO", "depart": {"day":2,"time":"16:00"}, "arrive": {"day":2,"time":"17:30"}, "aircraft":"B737"},
+    {"id": "FL107", "from": "SFO", "to": "LAX", "depart": {"day":2,"time":"18:30"}, "arrive": {"day":2,"time":"20:00"}, "aircraft":"B737"},
+    {"id": "FL108", "from": "JFK", "to": "LAX", "depart": {"day":3,"time":"06:00"}, "arrive": {"day":3,"time":"09:00"}, "aircraft":"B737"},
+    {"id": "FL109", "from": "LAX", "to": "SFO", "depart": {"day":3,"time":"11:00"}, "arrive": {"day":3,"time":"12:30"}, "aircraft":"A320"}
+  ],
+  "regulations": {
+    "max_duty_hours": 14,
+    "min_rest_hours": 10,
+    "max_flight_hours_monthly": 100
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "regulations": {
+    "max_duty_hours": 14,
+    "min_rest_hours": 10,
+    "max_flight_hours_monthly": 100
+  },
+
+  "crew": [
+    {
+      "id": "P1",
+      "role": "pilot",
+      "base": "IST",
+      "qualifications": ["B737"],
+      "seniority": 2
+    },
+    {
+      "id": "A1",
+      "role": "attendant",
+      "base": "IST",
+      "qualifications": ["B737"],
+      "seniority": 1
+    }
+  ],
+
+  "flights": [
+    {
+      "id": "FL100",
+      "from": "IST",
+      "to": "LHR",
+      "depart": { "day": 1, "time": "08:00" },
+      "arrive": { "day": 1, "time": "11:00" },
+      "aircraft": "B737"
+    },
+    {
+      "id": "FL101",
+      "from": "LHR",
+      "to": "IST",
+      "depart": { "day": 1, "time": "13:00" },
+      "arrive": { "day": 1, "time": "16:00" },
+      "aircraft": "B737"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "crew": [
+    {
+      "id": "C1",
+      "role": "pilot",
+      "base": "JFK",
+      "qualifications": ["A320"],
+      "seniority": 1
+    }
+  ],
+  "flights": [
+    {
+      "id": "FL400",
+      "from": "JFK",
+      "to": "LAX",
+      "depart": {"day": 1, "time": "09:00"},
+      "arrive": {"day": 1, "time": "12:00"},
+      "aircraft": "B737"
+    }
+  ],
+  "regulations": {
+    "max_duty_hours": 14,
+    "min_rest_hours": 10,
+    "max_flight_hours_monthly": 100
+  }
+}

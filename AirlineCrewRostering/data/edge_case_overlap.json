@@ -1,42 +1,34 @@
 {
-  "regulations": { 
-        "max_duty_hours": 14, 
-        "min_rest_hours": 10, 
-        "max_flight_hours_monthly": 100 
-    },
-  "flights": [
-    {
-        "id": "FL01",
-        "aircraft": "A320",
-        "from": "IST",
-        "to": "JFK",
-        "depart": { "day": 1, "time": "08:00" },
-        "arrive": { "day": 1, "time": "18:00" }
-    },
-    {
-        "id": "FL02",
-        "aircraft": "A320",
-        "from": "IST",
-        "to": "BER",
-        "depart": { "day": 1, "time": "09:00" },
-        "arrive": { "day": 1, "time": "12:00" }
-    }
-  ],
   "crew": [
     {
-        "id": "C1",
-        "role": "pilot",
-        "base": "IST",
-        "qualifications": ["A320"],
-        "seniority": 3
+      "id": "C1",
+      "role": "pilot",
+      "base": "JFK",
+      "qualifications": ["B737"],
+      "seniority": 1
+    }
+  ],
+  "flights": [
+    {
+      "id": "FL100",
+      "from": "JFK",
+      "to": "LAX",
+      "depart": {"day": 1, "time": "08:00"},
+      "arrive": {"day": 1, "time": "11:00"},
+      "aircraft": "B737"
     },
     {
-        "id": "C2",
-        "role":"attendant",
-        "base":"IST",
-        "qualifications": ["A320"],
-        "seniority": 1
+      "id": "FL101",
+      "from": "JFK",
+      "to": "SFO",
+      "depart": {"day": 1, "time": "10:30"},
+      "arrive": {"day": 1, "time": "13:30"},
+      "aircraft": "B737"
     }
-
-  ]
+  ],
+  "regulations": {
+    "max_duty_hours": 14,
+    "min_rest_hours": 0,
+    "max_flight_hours_monthly": 100
+  }
 }

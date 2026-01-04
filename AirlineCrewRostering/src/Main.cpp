@@ -1,6 +1,6 @@
-#include <iostream>
+#include "frontend/ui.h"
 
 int main() {
-    std::cout << "CSE 211 main.cpp bulundu, build OK 👑" << std::endl;
+    RunUI();
     return 0;
 }
