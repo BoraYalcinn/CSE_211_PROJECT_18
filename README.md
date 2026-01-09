@@ -2,6 +2,13 @@
 This project implements a simplified Airline Crew Rostering system
 for CSE 211 Data Structures course.
 
+### Students:
+- Bora Yalçın No: 20240702037
+- Serhat Yunusemre Kalpaklı No:20240702010
+- Eren Ada Doğan No: 20240702022
+- Atakan Örgün No: 20240702071
+- Hatice Sena Ses No:20211308001-071​​​​
+
 ## Data Structures
 - DynamicMap
 - DynamicArray
