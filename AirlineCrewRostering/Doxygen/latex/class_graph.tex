@@ -1,0 +1,53 @@
+\doxysection{Graph Class Reference}
+\hypertarget{class_graph}{}\label{class_graph}\index{Graph@{Graph}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_graph_a368622628d0a2f19cdfba3ee836418de}\label{class_graph_a368622628d0a2f19cdfba3ee836418de} 
+{\bfseries Graph} (std\+::string)
+\item 
+\Hypertarget{class_graph_aa9740d359bc677b5096fb2572d9e9b82}\label{class_graph_aa9740d359bc677b5096fb2572d9e9b82} 
+{\bfseries Graph} (std\+::string path, bool verbose)
+\item 
+\Hypertarget{class_graph_ab5a9b4198c358a7d495a57bd62d23174}\label{class_graph_ab5a9b4198c358a7d495a57bd62d23174} 
+void {\bfseries add\+Port} (std\+::string)
+\item 
+\Hypertarget{class_graph_ac7e383a7d73a4d087f5d9562c0f4f14f}\label{class_graph_ac7e383a7d73a4d087f5d9562c0f4f14f} 
+void {\bfseries add\+Crew} (nlohmann\+::json)
+\item 
+\Hypertarget{class_graph_a82e3071437c9ddb9f30e509f1fa44a00}\label{class_graph_a82e3071437c9ddb9f30e509f1fa44a00} 
+void {\bfseries add\+Flight} (nlohmann\+::json)
+\item 
+\Hypertarget{class_graph_ac38fe8ae6583874a8c4928fea1f6849c}\label{class_graph_ac38fe8ae6583874a8c4928fea1f6849c} 
+void {\bfseries print\+Crew} (\mbox{\hyperlink{class_linked_list}{Linked\+List}}$<$ \mbox{\hyperlink{class_crew}{Crew}} \texorpdfstring{$\ast$}{*} $>$)
+\item 
+\Hypertarget{class_graph_a01fa873b9d9b12556d011003082385a5}\label{class_graph_a01fa873b9d9b12556d011003082385a5} 
+void {\bfseries wrapper\+Path} (\mbox{\hyperlink{class_crew}{Crew}} \texorpdfstring{$\ast$}{*})
+\item 
+\Hypertarget{class_graph_a582b9545d5e52d3d7644fee89d31a4f1}\label{class_graph_a582b9545d5e52d3d7644fee89d31a4f1} 
+void {\bfseries wrapper\+Path} (\mbox{\hyperlink{class_crew}{Crew}} \texorpdfstring{$\ast$}{*}crew, bool verbose)
+\item 
+\Hypertarget{class_graph_ad38283ff44cfccc9afe890d84c4a54b8}\label{class_graph_ad38283ff44cfccc9afe890d84c4a54b8} 
+bool {\bfseries check\+Qual} (\mbox{\hyperlink{class_crew}{Crew}} \texorpdfstring{$\ast$}{*}, std\+::string)
+\item 
+\Hypertarget{class_graph_a5da2e803216cbd8aa7d99dcd66831941}\label{class_graph_a5da2e803216cbd8aa7d99dcd66831941} 
+bool {\bfseries check\+Role} (\mbox{\hyperlink{class_crew}{Crew}} \texorpdfstring{$\ast$}{*}, \mbox{\hyperlink{class_flight}{Flight}} \texorpdfstring{$\ast$}{*})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_graph_a0a5b978dd8722d237c92841f4882382e}\label{class_graph_a0a5b978dd8722d237c92841f4882382e} 
+\mbox{\hyperlink{class_linked_list}{Linked\+List}}$<$ \mbox{\hyperlink{class_port}{Port}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries ports}
+\item 
+\Hypertarget{class_graph_adc81d3ff3c0bfd8fb15e9cd2e76a6d26}\label{class_graph_adc81d3ff3c0bfd8fb15e9cd2e76a6d26} 
+\mbox{\hyperlink{class_linked_list}{Linked\+List}}$<$ \mbox{\hyperlink{class_flight}{Flight}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries flights}
+\item 
+\Hypertarget{class_graph_a9be1e3476c6dfbbcb096546ea60ae0e2}\label{class_graph_a9be1e3476c6dfbbcb096546ea60ae0e2} 
+\mbox{\hyperlink{class_linked_list}{Linked\+List}}$<$ \mbox{\hyperlink{class_crew}{Crew}} \texorpdfstring{$\ast$}{*} $>$ {\bfseries crew}
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/core/Graph.\+h\item 
+src/core/Graph.\+cpp\end{DoxyCompactItemize}

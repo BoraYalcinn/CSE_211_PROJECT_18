@@ -1,0 +1,32 @@
+\doxysection{Flight.\+h}
+\hypertarget{_flight_8h_source}{}\label{_flight_8h_source}\index{include/models/Flight.h@{include/models/Flight.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ FLIGHT\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ FLIGHT\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{class\ }Flight\ \{}
+\DoxyCodeLine{00007\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00008\ \ \ \ \ std::string\ id;}
+\DoxyCodeLine{00009\ \ \ \ \ std::string\ P\_From;}
+\DoxyCodeLine{00010\ \ \ \ \ std::string\ P\_To;}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordtype}{int}\ T\_From;\ \ \ \textcolor{comment}{//\ departure\ time\ in\ minutes}}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{int}\ T\_To;\ \ \ \ \ \textcolor{comment}{//\ arrival\ time\ in\ minutes}}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{int}\ TD\_From;\ \ \textcolor{comment}{//\ departure\ day}}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{int}\ TD\_To;\ \ \ \ \textcolor{comment}{//\ arrival\ day}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ std::string\ Qual;}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{bool}\ hasPilot\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{int}\ hostesCount\ =\ 0;}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{short}\ hostes\ =\ 0;}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ Flight()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

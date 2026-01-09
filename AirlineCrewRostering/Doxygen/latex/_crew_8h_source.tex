@@ -1,0 +1,41 @@
+\doxysection{Crew.\+h}
+\hypertarget{_crew_8h_source}{}\label{_crew_8h_source}\index{include/models/Crew.h@{include/models/Crew.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CREW\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CREW\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}data\_structures/LinkedList.h"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_flight}{Flight}};}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }Crew\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00012\ \ \ \ \ std::string\ id;}
+\DoxyCodeLine{00013\ \ \ \ \ std::string\ Role;}
+\DoxyCodeLine{00014\ \ \ \ \ std::string\ S\_Pos;\ \ \textcolor{comment}{//\ Starting\ position\ /\ base}}
+\DoxyCodeLine{00015\ \ \ \ \ std::string\ C\_Pos;\ \ \textcolor{comment}{//\ Current\ position}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{short}\ Seniority;}
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{class_linked_list}{LinkedList<std::string>}}\ Qual;}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{comment}{//\ Data\ to\ be\ kept\ and\ processed}}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{int}\ M\_Hour\ =\ 0;\ \ \ \textcolor{comment}{//\ Monthly\ hours}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ D\_Hour\ =\ 0;\ \ \ \textcolor{comment}{//\ Daily\ hours}}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{int}\ R\_Hour\ =\ 0;\ \ \ \textcolor{comment}{//\ Minimum\ rest\ hours}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{int}\ CD\_Hour\ =\ 0;\ \ \textcolor{comment}{//\ Current\ day's\ hour}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{int}\ CM\_Hour\ =\ 0;\ \ \textcolor{comment}{//\ Current\ month\ day}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{class_linked_list}{LinkedList<std::string>}}\ Path;}
+\DoxyCodeLine{00028\ \ \ \ \ \mbox{\hyperlink{class_linked_list}{LinkedList<Flight*>}}\ visited;}
+\DoxyCodeLine{00029\ \ \ \ \ \mbox{\hyperlink{class_linked_list}{LinkedList<std::pair<int,\ int>}}>\ Rested;}
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{class_linked_list}{LinkedList<Flight*>}}\ assignedFlights;}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ Crew()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00033\ \};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}
